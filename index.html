@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Alarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Simple Alarm</h1>
+
+    <section class="clock" aria-label="現在時刻">
+      <div id="current-time">--:--:--</div>
+      <div id="current-date" class="date">----/--/--</div>
+    </section>
+
+    <section class="setter" aria-label="アラーム設定">
+      <label for="alarm-input" class="label">アラーム時刻</label>
+      <input id="alarm-input" type="time" step="1" />
+      <div class="buttons">
+        <button id="set-btn" class="btn primary">セット</button>
+        <button id="clear-btn" class="btn ghost" disabled>解除</button>
+      </div>
+    </section>
+
+    <section class="status" aria-live="polite">
+      <p id="status-text">アラームは設定されてへんで</p>
+    </section>
+
+    <div id="ringing" class="ringing hidden" role="alertdialog" aria-modal="true">
+      <div class="ringing-inner">
+        <div class="bell">⏰</div>
+        <p class="ringing-text">時間やで！</p>
+        <button id="stop-btn" class="btn danger">止める</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
